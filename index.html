@@ -7,6 +7,18 @@
 <meta name="description" content="Skyliner – ein handgefertigter Wein- und Vitrinenschrank aus Walnuss und Esche, dessen Türen sich mit einer Hand gemeinsam öffnen. Entwurf David Sampl.">
 <meta name="author" content="David Sampl">
 <meta name="theme-color" content="#17120d">
+<link rel="canonical" href="https://derskyliner.at/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://derskyliner.at/">
+<meta property="og:title" content="Skyliner · Meisterstück">
+<meta property="og:description" content="Ein handgefertigter Wein- und Vitrinenschrank aus Walnuss und Esche. Eine Hand öffnet beide Türen.">
+<meta property="og:image" content="https://derskyliner.at/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="frames/s/00.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -14,25 +26,22 @@
 </head>
 <body>
 
+<header class="top" aria-label="Seitennavigation">
+  <a class="top__mark" href="#tour">Skyliner</a>
+  <nav>
+    <a href="#tour">Tour</a>
+    <a href="#mechanik">Mechanik</a>
+    <a href="#technik">Technik</a>
+    <a href="#entstehung">Entstehung</a>
+  </nav>
+</header>
+
 <!-- Scroll-Bühne: das Bild bleibt stehen, der Scroll-Fortschritt wählt Kameraposition bzw. Frame -->
 <section id="tour" aria-label="Kamerafahrt um den Schrank">
   <div class="stage">
-    <div class="stills" aria-hidden="true">
-      <img src="frames/s/00.webp" alt="" data-wp="0">
-      <img src="frames/s/01.webp" alt="" data-wp="1" loading="lazy">
-      <img src="frames/s/02.webp" alt="" data-wp="2" loading="lazy">
-      <img src="frames/s/03.webp" alt="" data-wp="3" loading="lazy">
-      <img src="frames/s/04.webp" alt="" data-wp="4" loading="lazy">
-      <img src="frames/s/05.webp" alt="" data-wp="5" loading="lazy">
-      <img src="frames/s/06.webp" alt="" data-wp="6" loading="lazy">
-      <img src="frames/s/07.webp" alt="" data-wp="7" loading="lazy">
-      <img src="frames/s/08.webp" alt="" data-wp="8" loading="lazy">
-      <img src="frames/s/09.webp" alt="" data-wp="9" loading="lazy">
-      <img src="frames/s/10.webp" alt="" data-wp="10" loading="lazy">
-      <img src="frames/s/11.webp" alt="" data-wp="11" loading="lazy">
-      <img src="frames/s/12.webp" alt="" data-wp="12" loading="lazy">
-    </div>
+    <noscript><img class="still-fallback" src="frames/s/00.webp" alt="Skyliner, geschlossen"></noscript>
     <canvas class="sequence" aria-hidden="true"></canvas>
+    <div class="loader" role="progressbar" aria-label="Kamerafahrt wird geladen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 
     <div class="captions">
       <article class="cap cap--hero" data-wp="0">
@@ -64,7 +73,8 @@
       <article class="cap cap--accent" data-wp="5">
         <p class="eyebrow">05 · Das Öffnen</p>
         <h2>Eine Hand, zwei Türen</h2>
-        <p>Ziehen Sie an einer Tür, und beide öffnen sich gleichzeitig, wie von Geisterhand. Spiegelgleich schwingen die Flügel auf und geben den Blick frei. Ein Moment, der jedes Mal aufs Neue überrascht.</p>
+        <p>Ziehen Sie an einer Tür, und beide öffnen sich gleichzeitig, spiegelgleich bis 129°. Unter dem Deckel verbindet eine Mechanik aus Messingstangen, Hebeln und einem Schlitten die beiden Flügel. Dämpfer fangen die Bewegung am Ende sanft ab.</p>
+        <a class="more" href="#mechanik">So funktioniert es ↓</a>
       </article>
       <article class="cap" data-wp="6">
         <p class="eyebrow">06 · Das Innere</p>
@@ -78,8 +88,8 @@
       </article>
       <article class="cap" data-wp="8">
         <p class="eyebrow">08 · Wein und Whisky</p>
-        <h2>Der schwebende Drehteller</h2>
-        <p>Ihre Lieblingsflaschen stehen auf einem Teller, der sich mit einem Fingertipp dreht und dabei sanft zu schweben scheint. So ist jede Flasche sofort zur Hand. Darüber warten Whisky und Gläser auf den besonderen Abend.</p>
+        <h2>Der Drehteller</h2>
+        <p>Ihre Lieblingsflaschen stehen auf einem Teller, den ein leiser Motor über einen Zahnriemen dreht. So kommt jede Flasche nach vorne, ohne dass man nach hinten greifen muss. Darüber hängen die Weingläser kopfüber in ihren Haltern, daneben wartet der Whisky auf den besonderen Abend.</p>
       </article>
       <article class="cap" data-wp="9">
         <p class="eyebrow">09 · Die Bar</p>
@@ -89,7 +99,7 @@
       <article class="cap" data-wp="10">
         <p class="eyebrow">10 · Der Humidor</p>
         <h2>Zigarren in bester Verfassung</h2>
-        <p>Die zweite Lade ist ein kleiner Humidor mit Glasdeckel, der an zwei Messingbändern aufschwenkt. Ein Sensor wacht über die Feuchtigkeit, ein Befeuchter hält sie konstant. So liegen Ihre Zigarren immer perfekt gelagert bereit, sichtbar und doch geschützt.</p>
+        <p>Die zweite Lade ist ein kleiner Humidor mit Glasdeckel, der an zwei Messingbändern aufschwenkt. Hinter dem Zedernholz misst ein Sensor Feuchte und Temperatur, ein kleiner Lüfter verteilt die Feuchtigkeit aus zwei Wasserbecken. So liegen Ihre Zigarren immer richtig gelagert bereit, sichtbar und doch geschützt.</p>
       </article>
       <article class="cap" data-wp="11">
         <p class="eyebrow">11 · Die Gläser</p>
@@ -100,11 +110,60 @@
         <p class="eyebrow">Skyliner</p>
         <h2>Gebaut, um geöffnet zu werden</h2>
         <p>Außen ein stiller Turm, innen ein Erlebnis. Ein Einzelstück aus Walnuss und Esche, von Hand gefertigt für Menschen, die ihre schönsten Dinge mit Stil zeigen möchten.</p>
-        <a class="more" href="#entstehung">Wie er entstanden ist ↓</a>
+        <a class="more" href="#mechanik">Mechanik und Technik ↓</a>
       </article>
     </div>
 
     <nav class="dots" aria-label="Kapitel"></nav>
+  </div>
+</section>
+
+<section id="mechanik" class="mech">
+  <div class="wrap mech__grid">
+    <div class="mech__text">
+      <p class="eyebrow">Die Mechanik</p>
+      <h2>Wie eine Hand beide Türen öffnet</h2>
+      <p class="intro">Unter dem Deckel, sichtbar durch eine Glasscheibe, sitzt die Synchronmechanik. Sie sorgt dafür, dass die zweite Tür jede Bewegung der ersten spiegelgleich mitmacht, egal an welcher Seite man zieht.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Die Tür zieht.</strong> In jede Tür ist ein Anker aus Aluminium eingelassen. Eine polierte Messingstange mit Gelenkköpfen verbindet ihn mit einem Hebel unter dem Deckel.</li>
+      <li><strong>Der Hebel dreht.</strong> Der Hebel aus bronze eloxiertem Aluminium schwenkt um sein Lager und schiebt über eine kurze Stahllasche den Schlitten.</li>
+      <li><strong>Der Schlitten teilt.</strong> Er läuft genau in der Mitte auf einer Linearführung. Beide Seiten hängen an ihm, also muss die zweite Tür dieselbe Bewegung mitmachen.</li>
+      <li><strong>Sanft am Ende.</strong> Dämpfer fangen den Schlitten in beiden Endlagen ab, Gummipuffer setzen den Anschlag.</li>
+    </ol>
+    <figure class="mech__fig">
+      <div class="mech__view">
+        <canvas class="mech__canvas" width="1200" height="702" role="img" aria-label="Draufsicht auf die Synchronmechanik, die Türen öffnen sich mit dem Regler"></canvas>
+      </div>
+      <div class="mech__ctrl">
+        <button class="mech__play" type="button" aria-label="Öffnen und Schließen abspielen"><span aria-hidden="true">▶</span></button>
+        <input class="mech__range" type="range" min="0" max="43" step="1" value="0" aria-label="Türen öffnen">
+      </div>
+      <dl class="mech__vals" aria-live="polite">
+        <div><dt>Türen</dt><dd><b data-v="door">0</b>°</dd></div>
+        <div><dt>Hebel</dt><dd><b data-v="lever">0</b>°</dd></div>
+        <div><dt>Schlitten</dt><dd><b data-v="slide">0</b> mm</dd></div>
+      </dl>
+      <figcaption>Blick von oben, Deckel und Glasscheibe ausgeblendet. Ziehen Sie am Regler, um die Türen zu öffnen.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="technik" class="tech">
+  <div class="wrap">
+    <p class="eyebrow">Technische Daten</p>
+    <h2>Was in Skyliner steckt</h2>
+    <dl class="specs">
+      <div><dt>Maße</dt><dd>ca. 64 × 64 × 186 cm, an der Wand montiert</dd></div>
+      <div><dt>Holz</dt><dd>Außen Walnuss, die Maserung läuft entlang der Scharnierachse. Innen Esche, die Ladenfronten aus einem durchgehenden Furnierblatt.</dd></div>
+      <div><dt>Türen</dt><dd>Öffnen gemeinsam bis 129°. Schlitten auf einer Hiwin-Führung MGN12 mit 163 mm Hub, Messingstangen Ø 12 mm, Blum-Dämpfer in beiden Endlagen.</dd></div>
+      <div><dt>Licht</dt><dd>24-V-LED im Korpus, im Humidor und in der Barlade. Ein Hallsensor an der Tür schaltet das Licht ein, sobald sie aufgeht.</dd></div>
+      <div><dt>Laden</dt><dd>Jede beleuchtete Lade hat ein eigenes Lichtmodul mit Akku und ESP32. Geschlossen wird es über Federkontakte geladen. Unter den Gläsern sitzen RGBW-Lichtringe.</dd></div>
+      <div><dt>Drehteller</dt><dd>Auf einer Kugellaufbahn, angetrieben von einem Schrittmotor mit Regelung über einen GT2-Zahnriemen. Ein Magnet und ein Hallsensor geben den Nullpunkt.</dd></div>
+      <div><dt>Humidor</dt><dd>Sensor SHT40 für Feuchte und Temperatur, Lüfter Noctua NF-A4x10, zwei Wasserbecken mit je rund 30 ml.</dd></div>
+      <div><dt>Strom</dt><dd>Kaltgerätestecker mit Schalter und Sicherung im Sockel, Netzteil 24 V / 150 W, eigene Steuerplatine in einer Technikbox hinter den Laden.</dd></div>
+      <div><dt>Entwurf</dt><dd>David Sampl, Meisterstück 2026. Ein Einzelstück, von Hand gefertigt.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -142,14 +201,6 @@
       <figure><img src="img/modell_28.jpg" alt="Geöffnetes Modell im Dunkeln von schräg rechts" loading="lazy"><figcaption>Licht als Einladung</figcaption></figure>
     </div>
 
-    <dl class="facts">
-      <div><dt>Entwurf</dt><dd>David Sampl</dd></div>
-      <div><dt>Außen</dt><dd>Edles Walnussholz</dd></div>
-      <div><dt>Innen</dt><dd>Helles Eschenfurnier</dd></div>
-      <div><dt>Das Besondere</dt><dd>Eine Hand öffnet beide Türen</dd></div>
-      <div><dt>Licht</dt><dd>Warm und stimmungsvoll</dd></div>
-      <div><dt>Einzelstück</dt><dd>Von Hand gefertigt</dd></div>
-    </dl>
   </div>
 </section>
 
