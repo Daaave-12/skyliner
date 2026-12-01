@@ -22,3 +22,8 @@ Modell: Skyliner v89 mit Synchronisierung v8, Netz-Export v90, Pos. 47 Glasboden
 - Neue Kamerafelder in `render.py` (Block nach `arrange`):
   - `move`: {Teilnummer: [dx, dy, dz] in mm} verschiebt die Einzelteile p<Pos>-<Teilnummer>_* (nur sichtbare).
   - `nofloor`: Boden ausblenden (bei R_Explosion nicht gesetzt: alles ist um 470 mm angehoben, die Sockelblenden stehen auf dem Boden).
+
+## v97 (01.12.)
+- `shots97.json` / `render_v97.py`: Stand vom PC. v96-Look (Licht, Materialien, Belichtung) mit den Kamera- und Teilekorrekturen aus v95.
+- Neu gerendert: R_E1, R_E2, R_E3, R_E4, R_E7, R_E8, R_E9, R_E10, R_K1 bis R_K6 (Teile liegen am Boden, R_K2 Deckel-Innenseite mit Tasche).
+- Übrige 31 Bilder inkl. R_Explosion unverändert aus v96.
