@@ -14,3 +14,11 @@ Modell: Skyliner v89 mit Synchronisierung v8, Netz-Export v90, Pos. 47 Glasboden
 - Alte Synchronisierungstasche entfernt: Tasche 5 tief mit 4 Bohrungen Ø8/12 an der Innenseite der oberen Türen (Pos. 10, 11), ohne Beschlag im Modell (`fixgeo.py`).
 - Enthält Gesamtmodell (Gruppe_Werkstoff), Schnittmodelle (xA, xK, xG12, xG34, xG58) und Einzelteile (p<Pos>-<Nr>).
 - Punkte sind je Fläche getrennt (scharfe Kanten). Für runde Teile in Blender "Merge by Distance" 0,00001 m und "Shade Auto Smooth" verwenden.
+
+## Renderpaket v96 (01.12.2026)
+
+`shots96.json` = die 44 Kameras aus shots94.json plus `R_Explosion` (Explosionsdarstellung wie Plan 2).
+- Netz bleibt `Skyliner_mesh_v95.zip`.
+- Neue Kamerafelder in `render.py` (Block nach `arrange`):
+  - `move`: {Teilnummer: [dx, dy, dz] in mm} verschiebt die Einzelteile p<Pos>-<Teilnummer>_* (nur sichtbare).
+  - `nofloor`: Boden ausblenden (bei R_Explosion nicht gesetzt: alles ist um 470 mm angehoben, die Sockelblenden stehen auf dem Boden).

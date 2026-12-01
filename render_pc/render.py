@@ -160,6 +160,13 @@ for s in json.load(open(shots)):
         if only is not None: o.hide_render = k.split('_', 1)[0].split('-')[0] not in only
         else: o.hide_render = teil or any(k == h or k.startswith(h + '_') for h in hide)
     moved = arrange(s) if s.get('arrange') else []
+    if s.get('move'):      # Explosionsdarstellung: Einzelteile (p<Pos>-<Teil>_*) um move[Teil] (mm) verschieben
+        for k, o in objs.items():
+            if k[0] != 'p' or '-' not in k.split('_', 1)[0]: continue
+            v = s['move'].get(k.split('_', 1)[0].split('-')[1])
+            if v and not o.hide_render: moved.append((o, o.matrix_world.copy())); o.location = o.location + Vector(v)/1000.0
+        bpy.context.view_layer.update()
+    fl.hide_render = bool(s.get('nofloor'))
     if s.get('auto'): frame(s, d)
     sc.render.filepath = os.path.abspath(os.path.join(out, s['name'] + '.png')); bpy.ops.render.render(write_still=True); print('rendered', s['name'], flush=True)
     for o, mw in moved: o.matrix_world = mw
