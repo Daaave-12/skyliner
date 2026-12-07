@@ -18,10 +18,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="frames/s/00.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="frames/s/00.webp" type="image/webp" media="(min-width: 760px)">
+<link rel="preload" as="image" href="frames/sm/00.webp" type="image/webp" media="(max-width: 759.98px)">
+<link rel="preload" as="font" href="fonts/cormorant-garamond-latin-600-normal.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/jost-latin-300-normal.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -133,7 +133,7 @@
     </ol>
     <figure class="mech__fig">
       <div class="mech__view">
-        <canvas class="mech__canvas" width="1200" height="702" role="img" aria-label="Draufsicht auf die Synchronmechanik, die Türen öffnen sich mit dem Regler"></canvas>
+        <canvas class="mech__canvas" width="1158" height="600" role="img" aria-label="Draufsicht auf die Synchronmechanik, die Türen öffnen sich mit dem Regler"></canvas>
       </div>
       <div class="mech__ctrl">
         <button class="mech__play" type="button" aria-label="Öffnen und Schließen abspielen"><span aria-hidden="true">▶</span></button>
@@ -205,10 +205,23 @@
 </section>
 
 <footer class="foot">
-  <p>Skyliner · Meisterstück 2026 · Entwurf: David Sampl</p>
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <p class="foot__mark">Skyliner</p>
+      <p>Meisterstück 2026 · Entwurf: David Sampl</p>
+      <div class="foot__actions">
+        <button class="foot__btn foot__share" type="button" hidden>Seite teilen</button>
+        <a class="foot__btn" href="#tour">Nach oben ↑</a>
+      </div>
+    </div>
+    <figure class="foot__qr">
+      <img src="qr_derskyliner.svg" alt="QR-Code zu derskyliner.at" width="120" height="120" loading="lazy">
+      <figcaption>derskyliner.at</figcaption>
+    </figure>
+  </div>
 </footer>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

@@ -78,7 +78,8 @@ function loadStills() {
     im.decoding = "async";
     im.onload = () => { stillImgs[w] = im; countLoaded(); lastDrawn = -1; update(); };
     im.onerror = countLoaded;
-    im.src = `frames/s/${String(w).padStart(2, "0")}.webp`;
+    // Handy: verkleinerte Standbilder (1350 px statt 4K), spart gut die Hälfte an Daten
+    im.src = `frames/${window.innerWidth < 760 ? "sm" : "s"}/${String(w).padStart(2, "0")}.webp`;
   }
 }
 
@@ -151,7 +152,9 @@ function drawFrame(i) {
 }
 
 // ---------- Texte und Punkte ----------
+const captionsEl = tour.querySelector(".captions");
 function renderCaptions(p) {
+  let maxO = 0;
   caps.forEach((cap, i) => {
     const d = p - i;
     const o = i === 0 ? 1 - smooth(0.12, 0.38, d) : 1 - smooth(0.16, 0.4, Math.abs(d));
@@ -159,16 +162,22 @@ function renderCaptions(p) {
     cap.style.visibility = o > 0.01 ? "visible" : "hidden";
     const shift = clamp(-d * 40, -40, 40);
     cap.style.translate = `0 ${shift.toFixed(1)}px`;
+    maxO = Math.max(maxO, o);
   });
+  captionsEl.style.setProperty("--scrim", maxO.toFixed(3));   // Verlauf am Handy nur, wenn ein Text zu sehen ist
   const active = Math.round(p);
   dots.forEach((b, i) => b.classList.toggle("on", i === active));
 }
 
-// Kopfleiste: über der Tour zurückhaltend, danach mit Hintergrund
+// Kopfleiste: über der Tour zurückhaltend, danach mit Hintergrund; der aktuelle Abschnitt ist markiert
 const topBar = document.querySelector(".top");
+const navLinks = [...topBar.querySelectorAll("nav a")].map((a) => [a, document.getElementById(a.getAttribute("href").slice(1))]);
 function renderTop() {
   const past = tour.getBoundingClientRect().bottom < window.innerHeight * 0.5;
   topBar.classList.toggle("solid", past);
+  let cur = null;
+  for (const [a, sec] of navLinks) if (sec && sec.getBoundingClientRect().top < window.innerHeight * 0.5) cur = a;
+  navLinks.forEach(([a]) => a.classList.toggle("on", a === cur));
 }
 
 function update() {
@@ -257,6 +266,96 @@ function initMechanism() {
   show(0);
 }
 
+// ---------- Fotos groß ansehen ----------
+// Klick auf ein Foto öffnet es groß; Pfeiltasten, Wischen und Esc funktionieren.
+function initLightbox() {
+  const imgs = [...document.querySelectorAll(".gallery img")];
+  if (!imgs.length) return;
+  const lb = document.createElement("div");
+  lb.className = "lb";
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Foto");
+  lb.innerHTML = '<img alt=""><p></p><button class="lb__close" type="button" aria-label="Schließen">✕</button>' +
+    '<button class="lb__prev" type="button" aria-label="Vorheriges Foto">‹</button><button class="lb__next" type="button" aria-label="Nächstes Foto">›</button>';
+  document.body.appendChild(lb);
+  const big = lb.querySelector("img"), cap = lb.querySelector("p");
+  let idx = 0, opener = null;
+  const show = (i) => {
+    idx = (i + imgs.length) % imgs.length;
+    const im = imgs[idx];
+    big.src = im.currentSrc || im.src;
+    big.alt = im.alt;
+    const fc = im.closest("figure").querySelector("figcaption");
+    cap.textContent = fc ? fc.textContent : "";
+    const n = document.createElement("span");
+    n.textContent = `${idx + 1} / ${imgs.length}`;
+    cap.appendChild(n);
+  };
+  const open = (i) => {
+    opener = document.activeElement;
+    show(i);
+    lb.classList.add("open");
+    document.documentElement.classList.add("lb-lock");
+    if (lenis) lenis.stop();
+    lb.querySelector(".lb__close").focus({ preventScroll: true });
+  };
+  const close = () => {
+    lb.classList.remove("open");
+    document.documentElement.classList.remove("lb-lock");
+    if (lenis) lenis.start();
+    if (opener) opener.focus({ preventScroll: true });
+  };
+  imgs.forEach((im, i) => {
+    im.tabIndex = 0;
+    im.setAttribute("role", "button");
+    im.addEventListener("click", () => open(i));
+    im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+  });
+  lb.querySelector(".lb__close").addEventListener("click", close);
+  lb.querySelector(".lb__prev").addEventListener("click", () => show(idx - 1));
+  lb.querySelector(".lb__next").addEventListener("click", () => show(idx + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(idx - 1);
+    else if (e.key === "ArrowRight") show(idx + 1);
+    else if (e.key === "Tab") {             // Fokus im Dialog halten
+      const f = [...lb.querySelectorAll("button")];
+      const k = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  let x0 = null;
+  lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+}
+
+// ---------- Teilen ----------
+function initShare() {
+  const btn = document.querySelector(".foot__share");
+  if (!btn) return;
+  const data = { title: "Skyliner · Meisterstück", text: document.querySelector('meta[property="og:description"]').content, url: "https://derskyliner.at/" };
+  if (navigator.share) {
+    btn.hidden = false;
+    btn.addEventListener("click", () => navigator.share(data).catch(() => {}));
+  } else if (navigator.clipboard) {
+    btn.hidden = false;
+    btn.textContent = "Link kopieren";
+    btn.addEventListener("click", () => navigator.clipboard.writeText(data.url).then(() => {
+      btn.textContent = "Link kopiert ✓";
+      setTimeout(() => { btn.textContent = "Link kopieren"; }, 2000);
+    }).catch(() => {}));
+  }
+}
+
 // ---------- Start ----------
 let lenis = null;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -265,6 +364,8 @@ sizeCanvas();
 loadStills();
 loadSequence();
 initMechanism();
+initLightbox();
+initShare();
 window.addEventListener("resize", () => { sizeCanvas(); update(); });
 
 if (window.Lenis && !reduced) {

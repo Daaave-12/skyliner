@@ -12,12 +12,15 @@ Scroll-Seite zum Meisterstück. Beim Scrollen fährt die Kamera die 13 Punkte de
 | `frames/d/` | Kamerafahrt, 481 Bilder für Desktop (1440 × 1800) |
 | `frames/m/` | dieselbe Fahrt fürs Handy (900 × 1125) |
 | `frames/s/` | 13 scharfe 4K-Standbilder (2160 × 2700), je eins pro Kamerapunkt |
-| `frames/mech/` | 44 Draufsichten der Mechanik (1200 × 701, transparent), Türwinkel 0° bis 129° in 3°-Schritten, dazu `values.json` mit Tür-, Hebelwinkel und Schlittenweg je Bild |
+| `frames/sm/` | dieselben 13 Standbilder fürs Handy (1350 × 1688) |
+| `frames/mech/` | 44 Draufsichten der Mechanik (1158 × 600, transparent, auf den Inhalt zugeschnitten), Türwinkel 0° bis 129° in 3°-Schritten, dazu `values.json` mit Tür-, Hebelwinkel und Schlittenweg je Bild |
 | `favicon.svg`, `img/apple-touch-icon.png`, `img/og.jpg` | Symbol im Browser-Tab, auf dem Handy-Homescreen und Vorschaubild beim Teilen |
 | `img/` | Modellfotos für die Entstehung |
 | `qr_derskyliner.png` / `.svg` | QR-Code auf `https://derskyliner.at` |
 | `qr_skyliner.png` / `.svg` | alter QR-Code auf `https://daaave-12.github.io/skyliner/`, leitet automatisch auf derskyliner.at weiter |
 | `CNAME` | eigene Domain für GitHub Pages |
+| `fonts/` | Schriften Cormorant Garamond und Jost (aus Fontsource, SIL Open Font License), lokal statt von Google Fonts |
+| `vendor/lenis.min.js` | Lenis 1.1.13 für weiches Scrollen (MIT-Lizenz), lokal statt von unpkg |
 
 ## Auf GitHub Pages stellen
 
@@ -27,6 +30,12 @@ Scroll-Seite zum Meisterstück. Beim Scrollen fährt die Kamera die 13 Punkte de
 4. Nach ein bis zwei Minuten ist die Seite unter `https://daaave-12.github.io/skyliner/` erreichbar.
 
 Der QR-Code zeigt genau auf diese Adresse. Heißt das Repository anders, muss der QR-Code neu erzeugt werden.
+
+## Sonstiges
+
+- Die Seite lädt nichts von fremden Servern (Schriften und Scroll-Skript liegen im Repository), es werden also keine Daten an Google oder andere Dienste übertragen.
+- Die Fotos der Entstehung lassen sich anklicken und groß ansehen (Pfeiltasten, Wischen, Esc).
+- Die Fußzeile enthält den QR-Code auf derskyliner.at und einen Teilen-Knopf (am Handy das Teilen-Menü, am Computer „Link kopieren“).
 
 ## Kamerafahrt
 
@@ -50,5 +59,5 @@ Die Bilder in `frames/mech/` rendert `_claude_v3/mech_v3.py` aus derselben Blend
 
     blender -b Skyliner_Webseite_v3_002.blend -P _claude_v3/mech_v3.py -- <Ausgabeordner> 1400 128 deg:43 130,26
 
-`deg:43` heißt 44 Bilder gleichmäßig im Türwinkel (0°, 3°, … 129°), `130,26` sind die Stärken von Haupt- und Oberlicht. Die PNGs werden danach auf 1200 px Breite als WebP gespeichert.
+`deg:43` heißt 44 Bilder gleichmäßig im Türwinkel (0°, 3°, … 129°), `130,26` sind die Stärken von Haupt- und Oberlicht. Die PNGs werden danach auf 1200 px Breite als WebP gespeichert und auf den Bereich x 21–1179, y 19–619 zugeschnitten (1158 × 600), damit die Mechanik größer erscheint.
 
