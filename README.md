@@ -43,6 +43,8 @@ Die Fahrt stammt aus `Skyliner_Webseite_v3_002.blend` (Fusion-Modell Skyliner v9
 
 0 Start von rechts auf 1,85 m · 1 linke Seite · 2 Material · 3 Griff · 4 Sockel · 5 Öffnen (Türen schwingen bis 129° auf, die Synchronmechanik unter dem Deckel bewegt sich mit, Innenlicht geht an) · 6 Innenraum · 7 Andenken · 8 Wein (Drehteller dreht 72°) · 9 Lade 1 Bar · 10 Lade 2 Humidor · 11 Lade 3 Gläser · 12 Schluss frontal
 
+Hinweis Stand 25.12.: Im Modell sind Drehteller, Motor, Flaschen- und Glashalter entfallen. Die aktuelle Fahrt zeigt an Punkt 8 noch den Drehteller; sie wird neu gerendert, sobald der neue Flaschenhalter feststeht. Text und technische Daten sind bereits angepasst.
+
 Die Laden öffnen jeweils einzeln um 30 cm, ihr LED-Licht geht dabei an und beim Schließen wieder aus.
 
 An jedem Punkt ersetzt die Seite genau dieses eine Bild durch das 4K-Standbild aus `frames/s/`, ohne Überblendung. Dazwischen laufen die verkleinerten Bilder aus `frames/d` (Computer) bzw. `frames/m` (Handy).
